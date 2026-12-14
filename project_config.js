@@ -96,7 +96,7 @@ Machine = "2";
 //   - ROM_NEO16        .rom    NEO-16: 16 KB segments for a total of 1 MB to 64 MB
 //   - ROM_YAMANOOTO    .rom    Yamanooto: 8 KB segments for a total of 2 to 8 MB
 //   - ROM_ASCII16X     .rom    ACSII16-X: 16 KB segments for a total of 8 MB to 64 MB
-Target = "ROM_ASCII16X";
+Target = "ROM_NEO16";
 
 //-- ROM mapper total size in KB (number). Must be a multiple of 8 or 16 depending on the mapper type (from 64 to 4096 for legacy mappers; can be up to 65536 for NEO-16 mapper)
 ROMSize = 8 * 1024;
@@ -121,11 +121,12 @@ ROMSkipBootKey = "ESC";
 //-- Add a ROM signature to help flasher and emulator to detect the ROM type properly (boolean)
 AddROMSignature = true;
 
-//-- Select RAM in slot 0 and install ISR and optional code there (string). For MSX with at least 64 KB of RAM
-//   - RAM0_NONE       Don't install anything in RAM 
-//   - RAM0_ISR        Install only ISR
-//   - RAM0_SEGMENT    Install ISR and segment data (for mapped-ROM)
-// InstallRAMISR = "RAM0_NONE";
+//-- Install ISR in RAM; either in page 0 (with optional code/data copy there) or in page 3 to use with IM2 (string). For MSX with at least 64 KB of RAM
+//   - RAMISR_NONE       Don't install ISR in RAM
+//   - RAMISR_PAGE0      Install ISR in page 0
+//   - RAMISR_SEGMENT0   Install ISR and segment data (for mapped-ROM) in page 0
+//   - RAMISR_PAGE3      Install ISR in page 3 (to use with IM2)
+// InstallRAMISR = "RAMISR_NONE";
 
 //-- Type of custom ISR to install (string). ISR is install in RAM or ROM depending on Target and InstallRAMISR parameters
 //   - NONE       No ISR
@@ -224,7 +225,7 @@ DebugSymbols = true;
 // CompileOpt = "";
 
 //-- Skip file if compile data (REL) is newer than the source code (boolean)
-// CompileSkipOld = false;
+CompileSkipOld = true;
 
 //-- Additionnal link options (string)
 // LinkOpt = "";
@@ -334,7 +335,13 @@ EmulTurbo      = false;				//-- Start emulator in turbo mode (boolean)
 // EmulMSXAudio = false;				//-- Add MSX-Audio extension (boolean)
 // EmulOPL4     = false;				//-- Add OPL4 extension (boolean)
 // EmulPSG2     = false;				//-- Add second PSG extension (boolean)
+// EmulOPNA     = false;				//-- Add OPNA extension (boolean)
 // EmulV9990    = false;				//-- Add V9990 video-chip extension (boolean)
+// EmulRAM      = false;				//-- Add mapped-RAM extension (boolean)
+// EmulPAC      = false;				//-- Add PAC SRAM extension (boolean)
+// EmulKanji    = false;				//-- Add Kanji-ROM extension (boolean)
+// EmulPrinter  = false;				//-- Plug printer device (boolean)
+// Emul2ndCart  = "";					//-- Add additionnal cartridge in secondary slot (string)
 
 //-------------------------------------------------------------------------------
 // Input options
@@ -344,7 +351,9 @@ EmulTurbo      = false;				//-- Start emulator in turbo mode (boolean)
 //   - Mouse
 //   - Paddle
 //   - JoyMega
-//   - NinjaTap
+//   - NinjaTap			4-ports multitap
+//   - Gunstick			MHT Gun-Stick
+//   - Terminator		ASCII Plus-X Terminator Laser
 // EmulPortA = "";
 
 //-- Plug a virtual device into the joystick port B (string)

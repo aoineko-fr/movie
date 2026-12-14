@@ -46,8 +46,8 @@
 // VARIABLE
 //=============================================================================
 
-u8 g_Frame = 0;
 bool g_VBlank = false;
+u8 g_Frame = 0;
 u16 g_Segment = MOVIE_SEGMENT;
 u8 g_Page = 1;
 
@@ -156,13 +156,14 @@ void MovieEventCallback(u8 cmd)
 void main()
 {
 	VDP_SetMode(VDP_MODE_SCREEN5);
-	VDP_SetColor(COLOR_BLACK);
+	VDP_SetColor(0);
 	VDP_EnableDisplay(FALSE);
 	VDP_ClearVRAM();
 	VDP_EnableSprite(FALSE);
 
 	MGLV_Init(MovieEventCallback);
 	MGLV_SetFrameDuration(5);
+	MGLV_SetPosition(MOVIE_POS_Y);
 	MovieEventCallback(MGLV_CMD_END_VIDEO); // Initialize mapper
 	MGLV_Play(MOVIE_ADDR);
 
